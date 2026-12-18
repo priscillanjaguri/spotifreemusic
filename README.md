@@ -2,6 +2,8 @@
 
 > Understand your music. Discover beyond it.
 
+![Spotifree sign-in screen with the lilac beach theme and music discovery overview](docs/spotifree-preview.png)
+
 Formerly **Tunewise** — same product, new name (**Spotifree** = Spotify + free).
 
 A personal music discovery and intelligence app: collection management, content-based

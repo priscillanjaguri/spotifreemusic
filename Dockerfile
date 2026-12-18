@@ -5,7 +5,7 @@ WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
-RUN npm run build
+RUN VITE_API_BASE_URL=same-origin npm run build
 
 FROM python:3.12-slim-bookworm AS runtime
 WORKDIR /app

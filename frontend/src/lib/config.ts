@@ -8,6 +8,7 @@ export const DEFAULT_HOSTED_API_BASE = "https://spotifree-rw0a.onrender.com";
 
 function fromEnv(): string {
   const raw = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
+  if (raw === "same-origin") return "";
   const fromVite = normalizeApiBase(raw);
   if (fromVite) return fromVite;
   // Capacitor / production APK: prefer the hosted Spotifree origin so first launch needs no setup.
