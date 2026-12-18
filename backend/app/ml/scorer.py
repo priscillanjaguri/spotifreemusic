@@ -11,6 +11,8 @@ from typing import Any, Mapping, Sequence
 import joblib
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
+from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -123,6 +125,9 @@ def train_logistic(
             ),
         ]
     )
+    # Evaluate unseen impressions, then fit the serving model on all rows.
+    folds = StratifiedKFold(3, shuffle=True, random_state=random_state)
+    oof = cross_val_predict(pipe, X, y, cv=folds, method="predict_proba")[:, 1]
     pipe.fit(X, y)
     proba = pipe.predict_proba(X)[:, 1]
     pred = (proba >= 0.5).astype(int)
@@ -139,6 +144,9 @@ def train_logistic(
         n_samples=int(y.size),
         n_positives=n_pos,
         metrics={
+            "oof_mae": float(mean_absolute_error(y, oof)),
+            "oof_rmse": float(root_mean_squared_error(y, oof)),
+            "oof_r2": float(r2_score(y, oof)),
             "train_accuracy": round(acc, 4),
             "train_precision": round(precision, 4),
             "train_recall": round(recall, 4),

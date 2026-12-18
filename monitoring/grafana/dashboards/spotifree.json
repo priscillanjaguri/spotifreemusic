@@ -1,0 +1,118 @@
+{
+  "title": "Spotifree recommendations",
+  "uid": "spotifree-ml",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "panels": [
+    {
+      "title": "Ranking quality",
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "spotifree"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "spotifree_score{metric=~\"precision_at_k|recall_at_k|coverage|diversity\"}",
+          "legendFormat": "{{metric}} · {{source}}"
+        }
+      ]
+    },
+    {
+      "title": "Online engagement",
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "spotifree"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "spotifree_score{metric=~\".*_rate\"}",
+          "legendFormat": "{{metric}} · {{source}}"
+        }
+      ]
+    },
+    {
+      "title": "Engagement probability · 3-fold validation",
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "spotifree"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "spotifree_score{metric=~\"oof_.*\"}",
+          "legendFormat": "{{metric}} · {{source}}"
+        }
+      ]
+    },
+    {
+      "title": "Evidently · share of drifting features",
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "spotifree"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "spotifree_drift_share",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "title": "Monitor health",
+      "id": 5,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "spotifree"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "spotifree_monitor_success",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,7 @@ services:
       ENVIRONMENT: production
       DATABASE_URL: postgresql+psycopg://spotifree:${POSTGRES_PASSWORD:-spotifree}@db:5432/spotifree
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      EVAL_RUN_SECRET: ${EVAL_RUN_SECRET:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:8000"]}
       JAMENDO_CLIENT_ID: ${JAMENDO_CLIENT_ID:-}

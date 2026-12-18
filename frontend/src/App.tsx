@@ -20,7 +20,6 @@ import { CollectionPage } from "@/pages/collection-page";
 import { CompanionPage } from "@/pages/companion-page";
 import { DashboardPage } from "@/pages/dashboard-page";
 import { DiscoverPage } from "@/pages/discover-page";
-import { EvalPage } from "@/pages/eval-page";
 import { LibraryPage } from "@/pages/library-page";
 import { RecommendationsPage } from "@/pages/recommendations-page";
 import { SettingsPage } from "@/pages/settings-page";
@@ -94,8 +93,6 @@ export default function App() {
       <TooltipProvider>
         <BrowserRouter>
           <Routes>
-            {/* Browser-only continuous eval — no APK chrome, auth, or player shell. */}
-            <Route path="/eval" element={<EvalPage />} />
             <Route
               path="*"
               element={

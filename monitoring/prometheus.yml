@@ -1,0 +1,5 @@
+scrape_configs:
+  - job_name: spotifree
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["monitor:9100"]

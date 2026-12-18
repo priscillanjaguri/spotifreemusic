@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 \
     && rm -rf /var/lib/apt/lists/*
 COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --no-cache-dir -r backend/requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip pip install --timeout 180 --retries 8 -r backend/requirements.txt
 COPY backend/ ./backend/
 COPY --from=frontend /src/frontend/dist ./frontend/dist
 ENV FRONTEND_DIST=/app/frontend/dist \

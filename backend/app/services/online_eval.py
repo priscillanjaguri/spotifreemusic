@@ -1,7 +1,7 @@
 """Live online metrics from recommendation impressions + listening/feedback labels.
 
 Complements offline hold-out ranking in eval_job: engage/skip/like/play rates over
-time for the portfolio /eval dashboard (browser only — not in the APK).
+time for monitoring.
 """
 from __future__ import annotations
 

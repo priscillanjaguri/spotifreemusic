@@ -215,3 +215,31 @@ are all set. See below for R2 setup. Regenerate tone fixtures with `python -m sc
 `scorer/status` · `scorer/retrain` ·
 `analytics` · `analytics/taste-timeline` · `analytics/memory-lane` ·
 `companion/daily` (GET/POST).
+
+### Local recommendation monitoring
+
+Set SECRET_KEY and EVAL_RUN_SECRET in .env and start the stack from the repository root.
+
+```sh
+docker compose -f docker-compose.yml -f compose.monitoring.yml up -d --build
+```
+
+For a local machine where ports 8000, 3000 and 9090 are occupied, add these overrides to the untracked .env file.
+
+```dotenv
+SPOTIFREE_PORT=127.0.0.1:8001
+GRAFANA_PORT=3001
+PROMETHEUS_PORT=9091
+CORS_ORIGINS=["http://127.0.0.1:8001","http://localhost:8001"]
+COOKIE_SECURE=false
+```
+
+Use these cookie settings only for local HTTP. With these overrides, open [Grafana](http://127.0.0.1:3001/d/spotifree-ml), [Prometheus](http://127.0.0.1:9091) and [Spotifree](http://127.0.0.1:8001). To pause and resume the existing containers, run the same Compose command with `stop` or `start` in place of `up -d --build`.
+
+Open [Spotifree recommendations in Grafana](http://localhost:3000/d/spotifree-ml) (initial login admin/admin, change on first login), [Prometheus](http://localhost:9090) or [MLflow](http://localhost:5000). Keep these local services private. MLflow and Prometheus have no login configured.
+
+With EVAL_RUN_SECRET configured, the monitor checks the API schedule every minute and triggers evaluation when due. Without it, the monitor only reads results. The API supports POST /api/v1/eval/run and POST /api/v1/scorer/retrain with the X-Eval-Secret header and a JSON body of `{}`. The monitor reads the latest 20 snapshots and 20 engagement models every minute. It logs each result once per database ID in MLflow. Runs outside this window can be missed. Grafana shows the latest values from the time Prometheus starts scraping. Synthetic ranking data is labeled separately from holdout data.
+
+New scorer runs report MAE, RMSE and R² for engagement probabilities against binary outcomes using three stratified folds. These are impression-level estimates. The same listener can appear in different folds. The serving model uses all labeled rows.
+
+After 200 impressions, Evidently compares numeric features from the newest 100 with the previous 100. Find drift.html under the spotifree-drift run artifacts in MLflow. Missing panels before the first evaluation, successful training or full drift window are expected.

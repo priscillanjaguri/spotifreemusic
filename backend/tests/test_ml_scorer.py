@@ -109,3 +109,12 @@ def test_feature_matrix_shape():
     rows, _ = _synth_rows(5)
     X = feature_matrix(rows)
     assert X.shape == (5, len(FEATURE_NAMES))
+
+
+def test_out_of_fold_probability_errors():
+    rows, labels = _synth_rows()
+    metrics = train_logistic(rows, labels).metrics
+    assert 0 <= metrics["oof_mae"] <= metrics["oof_rmse"] <= 1
+    assert metrics["oof_r2"] == pytest.approx(
+        1 - metrics["oof_rmse"] ** 2 / np.var(labels)
+    )
