@@ -243,3 +243,10 @@ With EVAL_RUN_SECRET configured, the monitor checks the API schedule every minut
 New scorer runs report MAE, RMSE and R² for engagement probabilities against binary outcomes using three stratified folds. These are impression-level estimates. The same listener can appear in different folds. The serving model uses all labeled rows.
 
 After 200 impressions, Evidently compares numeric features from the newest 100 with the previous 100. Find drift.html under the spotifree-drift run artifacts in MLflow. Missing panels before the first evaluation, successful training or full drift window are expected.
+
+### Verify local monitoring
+
+1. Run `docker compose -f docker-compose.yml -f compose.monitoring.yml ps` and check that all six services are running.
+2. Open `/api/v1/health` on the app and check that both status and database are ok.
+3. In Prometheus, query `up{job="spotifree"}` and `spotifree_monitor_success`. Both should reach 1 after startup. Allow a minute for the first poll and another 30 seconds for scraping.
+4. In MLflow, check for a finished run under spotifree-ranking. Compare its source and metrics with the Spotifree recommendations dashboard in Grafana. A new database produces a synthetic run.
