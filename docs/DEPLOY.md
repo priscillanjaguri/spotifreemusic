@@ -17,7 +17,7 @@ Do **not** split the SPA to Vercel and the API elsewhere; the production app is 
 | --- | --- |
 | `Dockerfile` | Multi-stage: build frontend → FastAPI image; listens on `$PORT` |
 | `railway.toml` | Railway build + `/api/v1/health` check |
-| `render.yaml` | Render Blueprint (web + Postgres) |
+| `render.yaml` | Render web service with external PostgreSQL (set `DATABASE_URL` in Render before deploying) |
 | `docker-compose.yml` | Local production-shaped stack |
 | `.env.example` | All env vars (never commit `.env`) |
 

@@ -1,12 +1,4 @@
-# Render Blueprint: one web service (Docker) + managed Postgres.
-# Dashboard: New → Blueprint → connect GitHub repo priscillanjaguri/spotifreemusic → apply this file.
-# Prefer Railway if you want the fewest clicks; this file is the Render equivalent.
-# Docs: docs/DEPLOY.md
-
-databases:
-  - name: spotifree-db
-    plan: free
-
+# Set DATABASE_URL in Render to the external PostgreSQL connection URI.
 services:
   - type: web
     name: spotifree
@@ -17,9 +9,7 @@ services:
     healthCheckPath: /api/v1/health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: spotifree-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: ENVIRONMENT
